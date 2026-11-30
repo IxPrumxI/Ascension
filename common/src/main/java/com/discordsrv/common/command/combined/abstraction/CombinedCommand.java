@@ -18,6 +18,7 @@
 
 package com.discordsrv.common.command.combined.abstraction;
 
+import com.discordsrv.api.discord.entity.interaction.command.CommandOption;
 import com.discordsrv.api.events.discord.interaction.command.DiscordChatInputInteractionEvent;
 import com.discordsrv.common.DiscordSRV;
 import com.discordsrv.common.command.game.abstraction.command.GameCommand;
@@ -25,10 +26,13 @@ import com.discordsrv.common.command.game.abstraction.command.GameCommandArgumen
 import com.discordsrv.common.command.game.abstraction.command.GameCommandExecutor;
 import com.discordsrv.common.command.game.abstraction.command.GameCommandSuggester;
 import com.discordsrv.common.command.game.abstraction.sender.ICommandSender;
+import com.discordsrv.common.core.messaging.Messenger;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Consumer;
 
 public abstract class CombinedCommand
@@ -37,6 +41,8 @@ public abstract class CombinedCommand
         GameCommandSuggester,
         Consumer<DiscordChatInputInteractionEvent>
 {
+
+    public static final String BACKEND_SERVER_LABEL = "server";
 
     protected final DiscordSRV discordSRV;
 
@@ -55,6 +61,52 @@ public abstract class CombinedCommand
     }
 
     public abstract void execute(CommandExecution execution);
+
+    protected final CommandOption backendServerOption() {
+        if (discordSRV.serverType() != DiscordSRV.ServerType.PROXY || !discordSRV.connectionConfig().messaging.enabled) {
+            return null;
+        }
+
+        CommandOption.Builder option = CommandOption.builder(CommandOption.Type.STRING, BACKEND_SERVER_LABEL, "")
+                .addDescriptionTranslations(discordSRV.getAllTranslations(config -> config.backendServerCommandParameterDescription.content()));
+        option.setAutoCompleteHandler(event -> {
+            Messenger messenger = discordSRV.messenger();
+            if (messenger == null) {
+                return;
+            }
+            String input = event.getOption(BACKEND_SERVER_LABEL);
+            String filter = input == null ? "" : input.toLowerCase(Locale.ROOT);
+            messenger.backendServers().stream()
+                    .filter(server -> server.toLowerCase(Locale.ROOT).startsWith(filter))
+                    .sorted(Comparator.naturalOrder())
+                    .limit(25)
+                    .forEach(server -> event.addChoice(server, server));
+        });
+        return option.setRequired(false).build();
+    }
+
+    protected final boolean executeOnBackend(CommandExecution generalExecution, String targetServer) {
+        if (generalExecution instanceof GameCommandExecution) return false;
+
+        DiscordCommandExecution execution = (DiscordCommandExecution) generalExecution;
+        if (discordSRV.serverType() != DiscordSRV.ServerType.PROXY || targetServer == null || targetServer.isBlank()) {
+            return false;
+        }
+
+        Messenger messenger = discordSRV.messenger();
+        if (messenger == null || !messenger.backendServers().contains(targetServer)) {
+            execution.send(new Text("Backend server is not currently available: " + targetServer));
+            return true;
+        }
+
+        try {
+            messenger.requestInteractionHandling(targetServer, execution.interactionId());
+        } catch (RuntimeException e) {
+            discordSRV.logger().error("Failed to request interaction handling on backend server " + targetServer, e);
+            execution.send(new Text("Failed to delegate the command to backend server " + targetServer));
+        }
+        return true;
+    }
 
     @Override
     public List<String> suggestValues(ICommandSender sender, GameCommandArguments previousArguments, String currentInput) {

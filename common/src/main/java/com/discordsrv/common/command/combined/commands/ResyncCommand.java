@@ -84,11 +84,14 @@ public class ResyncCommand extends CombinedCommand {
                 optionBuilder.addChoice(sync.getValue().syncName(), sync.getKey());
             }
 
-            DISCORD = DiscordCommand.chatInput(IDENTIFIER, LABEL, "")
+            DiscordCommand.ChatInputBuilder builder = DiscordCommand.chatInput(IDENTIFIER, LABEL, "")
                     .addDescriptionTranslations(discordSRV.getAllTranslations(config -> config.resyncCommandDescription.discord().content()))
-                    .addOption(optionBuilder.build())
-                    .setEventHandler(command)
-                    .build();
+                    .addOption(optionBuilder.build());
+            CommandOption serverOption = command.backendServerOption();
+            if (serverOption != null) {
+                builder.addOption(serverOption);
+            }
+            DISCORD = builder.setEventHandler(command).build();
         }
 
         return DISCORD;
@@ -119,6 +122,8 @@ public class ResyncCommand extends CombinedCommand {
 
     @Override
     public void execute(CommandExecution execution) {
+        if (executeOnBackend(execution, execution.getString(BACKEND_SERVER_LABEL))) return;
+
         String subCommand = execution.getString(TYPE_LABEL);
         AbstractSyncModule<?, ?, ?, ?, ?> module = modulesByCommand.get(subCommand);
         if (module == null) {

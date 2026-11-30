@@ -488,6 +488,13 @@ public class MessagesConfig implements Config {
             "The content to pass to the placeholder service"
     );
 
+    public DiscordMessage parseServerCommandParameterDescription = discord(
+            "The backend server to parse on"
+    );
+    public DiscordMessage backendServerCommandParameterDescription = discord(
+            "The backend server to execute this command on"
+    );
+
     // Version command
 
     public BothMessage versionCommandDescription = both(

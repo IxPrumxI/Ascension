@@ -19,12 +19,14 @@
 package com.discordsrv.common.discord.api;
 
 import com.discordsrv.api.discord.entity.JDAEntity;
+import com.discordsrv.api.discord.entity.interaction.command.CommandOption;
 import com.discordsrv.api.discord.entity.interaction.command.CommandType;
 import com.discordsrv.api.discord.entity.interaction.command.DiscordCommand;
 import com.discordsrv.api.eventbus.Subscribe;
 import com.discordsrv.api.events.discord.interaction.command.CommandRegisterEvent;
 import com.discordsrv.api.events.lifecycle.DiscordSRVReadyEvent;
 import com.discordsrv.common.DiscordSRV;
+import com.discordsrv.common.core.messaging.Messenger;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.requests.restaction.CommandListUpdateAction;
@@ -113,7 +115,41 @@ public class DiscordCommandRegistry {
         return registry.getActive(name);
     }
 
+    public static String autocompleteHandlerId(DiscordCommand command, String optionName) {
+        return command.getId().getDiscordIdentifier() + ":" + optionName;
+    }
+
+    private static void collectAutocompleteHandlers(DiscordCommand command, Set<String> handlers) {
+        for (CommandOption option : command.getOptions()) {
+            if (option.getAutoCompleteHandler() != null) {
+                handlers.add(autocompleteHandlerId(command, option.getName()));
+            }
+        }
+        command.getSubCommands().forEach(subCommand -> collectAutocompleteHandlers(subCommand, handlers));
+        command.getSubCommandGroups().forEach(group -> group.getCommands()
+                .forEach(subCommand -> collectAutocompleteHandlers(subCommand, handlers)));
+    }
+
     private void registerCommandsToDiscord() {
+        if (discordSRV.serverType() == DiscordSRV.ServerType.SERVER && discordSRV.connectionConfig().messaging.enabled) {
+            Set<String> autocompleteHandlers = new HashSet<>();
+            for (Map.Entry<Long, Map<CommandType, Registry>> guildEntry : registries.entrySet()) {
+                for (Map.Entry<CommandType, Registry> typeEntry : guildEntry.getValue().entrySet()) {
+                    List<DiscordCommand> commands = typeEntry.getValue().getInTimeOrder();
+                    Set<DiscordCommand> activeCommands = new LinkedHashSet<>(
+                            commands.subList(0, Math.min(commands.size(), typeEntry.getKey().getMaximumCount()))
+                    );
+                    typeEntry.getValue().putActiveCommands(activeCommands);
+                    activeCommands.forEach(command -> collectAutocompleteHandlers(command, autocompleteHandlers));
+                }
+            }
+            Messenger messenger = discordSRV.messenger();
+            if (messenger != null) {
+                messenger.updateBackendAutocompleteHandlers(autocompleteHandlers);
+            }
+            return;
+        }
+
         JDA jda = discordSRV.jda();
         if (jda == null) {
             return;
