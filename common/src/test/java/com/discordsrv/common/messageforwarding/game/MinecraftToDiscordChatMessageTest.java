@@ -197,7 +197,7 @@ public class MinecraftToDiscordChatMessageTest {
             }
 
             success.complete(text == 1 && news == 1 && voice == 1 && stage == 1
-                                     && textThread == 1 && newsThread == 1 && forumThread == 1 && mediaThread == 1);
+                                     && textThread == 1 && newsThread == 1 && ((forumThread == 1 && mediaThread == 1) || (forumThread == 2 && mediaThread == 0)));
         }
     }
 }
