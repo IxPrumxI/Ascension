@@ -53,22 +53,22 @@ public class ModdedRequiredLinkingModule extends ServerRequireLinkingModule<Modd
     }
 
     //? if minecraft: >= 1.21.9 {
-    public static net.minecraft.network.chat.Component canJoin(net.minecraft.server.players.NameAndId configEntry) {
+    /*public static net.minecraft.network.chat.Component canJoin(net.minecraft.server.players.NameAndId configEntry) {
         if (INSTANCE == null || INSTANCE.config() == null) {
             return net.minecraft.network.chat.Component.nullToEmpty(NOT_READY_MESSAGE);
         }
 
         return INSTANCE.checkCanJoin(new GameProfile(configEntry.id(), configEntry.name()));
     }
-    //?} else {
-    /*public static net.minecraft.network.chat.Component canJoin(GameProfile profile) {
+    *///?} else {
+    public static net.minecraft.network.chat.Component canJoin(GameProfile profile) {
         if (INSTANCE == null || INSTANCE.config() == null) {
             return net.minecraft.network.chat.Component.nullToEmpty(NOT_READY_MESSAGE);
         }
 
         return INSTANCE.checkCanJoin(profile);
     }
-    *///?}
+    //?}
 
     private final Map<UUID, Consumer<IPlayer>> loginsHandled = new ConcurrentHashMap<>();
     private boolean enabled = false;
@@ -78,16 +78,16 @@ public class ModdedRequiredLinkingModule extends ServerRequireLinkingModule<Modd
         INSTANCE = this;
 
         //? if fabric {
-        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register(this::onPlayerJoin);
+        /*net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register(this::onPlayerJoin);
         net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register(this::onPlayerQuit);
         net.fabricmc.fabric.api.message.v1.ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((message, player, type) -> allowChatMessage(player.getUUID()));
 
         //? if minecraft: >=1.20.2 {
-        net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents.CONFIGURE.register(this::onPlayerPreLogin);
-        //?} else {
-        /*net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.INIT.register(this::onPlayerPreLogin);
-         *///?}
-        //? }
+        /^net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents.CONFIGURE.register(this::onPlayerPreLogin);
+        ^///?} else {
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.INIT.register(this::onPlayerPreLogin);
+         //?}
+        *///? }
 
         //? if neoforge {
         /*net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(this::onPlayerJoin);
@@ -126,10 +126,10 @@ public class ModdedRequiredLinkingModule extends ServerRequireLinkingModule<Modd
 
     public Task<Component> getBlockReason(GameProfile gameProfile, boolean join) {
         //? if minecraft: >=1.21.9 {
-        boolean allowed = config().whitelistedPlayersCanBypass && discordSRV.getServer().getPlayerList().getWhiteList().isWhiteListed(net.minecraft.server.players.NameAndId.createOffline(discordSRV.getNameFromGameProfile(gameProfile)));
-        //?} else {
-        /*boolean allowed = config().whitelistedPlayersCanBypass && discordSRV.getServer().getPlayerList().getWhiteList().isWhiteListed(gameProfile);
-        *///?}
+        /*boolean allowed = config().whitelistedPlayersCanBypass && discordSRV.getServer().getPlayerList().getWhiteList().isWhiteListed(net.minecraft.server.players.NameAndId.createOffline(discordSRV.getNameFromGameProfile(gameProfile)));
+        *///?} else {
+        boolean allowed = config().whitelistedPlayersCanBypass && discordSRV.getServer().getPlayerList().getWhiteList().isWhiteListed(gameProfile);
+        //?}
         if (allowed) {
             return Task.completed(null);
         }
@@ -259,8 +259,8 @@ public class ModdedRequiredLinkingModule extends ServerRequireLinkingModule<Modd
     }
 
     //? if fabric {
-    //? if minecraft: <1.20.2 {
-    /*private void onPlayerPreLogin(ServerGamePacketListenerImpl handler, MinecraftServer minecraftServer) {
+    /*//? if minecraft: <1.20.2 {
+    private void onPlayerPreLogin(ServerGamePacketListenerImpl handler, MinecraftServer minecraftServer) {
         if (!enabled) return;
 
         UUID playerUUID = handler.getPlayer().getUUID();
@@ -268,8 +268,8 @@ public class ModdedRequiredLinkingModule extends ServerRequireLinkingModule<Modd
 
         loginsHandled.put(playerUUID, handleFreezeLogin(playerUUID, () -> getBlockReason(gameProfile, true).join()));
     }
-    *///?} else {
-    private void onPlayerPreLogin(net.minecraft.server.network.ServerConfigurationPacketListenerImpl handler, MinecraftServer minecraftServer) {
+    //?} else {
+    /^private void onPlayerPreLogin(net.minecraft.server.network.ServerConfigurationPacketListenerImpl handler, MinecraftServer minecraftServer) {
         if (!enabled) return;
 
         GameProfile gameProfile = handler.getOwner();
@@ -277,7 +277,7 @@ public class ModdedRequiredLinkingModule extends ServerRequireLinkingModule<Modd
 
         loginsHandled.put(playerUUID, handleFreezeLogin(playerUUID, () -> getBlockReason(gameProfile, true).join()));
     }
-    //?}
+    ^///?}
 
     private void onPlayerJoin(ServerGamePacketListenerImpl serverPlayNetworkHandler, net.fabricmc.fabric.api.networking.v1.PacketSender packetSender, MinecraftServer minecraftServer) {
         if (!enabled) return;
@@ -303,7 +303,7 @@ public class ModdedRequiredLinkingModule extends ServerRequireLinkingModule<Modd
         loginsHandled.remove(playerUUID);
         frozen.remove(playerUUID);
     }
-    //? }
+    *///? }
 
     //? if neoforge {
     /*public void onPlayerPreLogin(net.minecraft.server.network.ServerConfigurationPacketListenerImpl handler) {

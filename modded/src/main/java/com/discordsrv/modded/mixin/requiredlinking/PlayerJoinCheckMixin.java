@@ -33,10 +33,10 @@ public class PlayerJoinCheckMixin {
 
     @Inject(method = "canPlayerLogin", at = @At("TAIL"), cancellable = true)
     //? if minecraft: >= 1.21.9 {
-    public void checkCanJoin(SocketAddress address, net.minecraft.server.players.NameAndId entry, CallbackInfoReturnable<Component> cir) {
-    //?} else {
-    /*public void checkCanJoin(SocketAddress address, com.mojang.authlib.GameProfile entry, CallbackInfoReturnable<Component> cir) {
-    *///?}
+    /*public void checkCanJoin(SocketAddress address, net.minecraft.server.players.NameAndId entry, CallbackInfoReturnable<Component> cir) {
+    *///?} else {
+    public void checkCanJoin(SocketAddress address, com.mojang.authlib.GameProfile entry, CallbackInfoReturnable<Component> cir) {
+    //?}
         Optional<Component> kickReason = MixinUtils.withClass("com.discordsrv.modded.requiredlinking.ModdedRequiredLinkingModule", Component.class)
                 .withMethod("canJoin", entry)
                 .execute();

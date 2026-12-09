@@ -47,7 +47,7 @@ public class ModdedCommandSender implements ICommandSender, ForwardingAudience.S
         int defaultLevel = permission.requiresOpByDefault() ? 4 : 0;
 
         //? if fabric
-        return me.lucko.fabric.api.permissions.v0.Permissions.check(commandSource, permission.fullPermission(), defaultLevel);
+        //return me.lucko.fabric.api.permissions.v0.Permissions.check(commandSource, permission.fullPermission(), defaultLevel);
 
         //? if neoforge {
         /*if (commandSource.getPlayer() != null) {
@@ -89,18 +89,18 @@ public class ModdedCommandSender implements ICommandSender, ForwardingAudience.S
         ServerLevel level = server.overworld();
 
         //? if minecraft: >=26.2 {
-        Vec3 spawnPos = level == null ? Vec3.ZERO : Vec3.atCenterOf(level.getRespawnData().pos());
-        //?} else if minecraft: >=1.21.9 {
+        /*Vec3 spawnPos = level == null ? Vec3.ZERO : Vec3.atCenterOf(level.getRespawnData().pos());
+        *///?} else if minecraft: >=1.21.9 {
         /*Vec3 spawnPos = level == null ? Vec3.ZERO : level.getRespawnData().pos().getCenter();
          *///?} else {
-        /*Vec3 spawnPos = Vec3.atLowerCornerOf(level.getSharedSpawnPos());
-         *///?}
+        Vec3 spawnPos = Vec3.atLowerCornerOf(level.getSharedSpawnPos());
+         //?}
 
         //? if minecraft: >=1.21.11 {
-        net.minecraft.server.permissions.PermissionSet permissionSet = net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS;
-        //?} else {
-        /*int permissionSet = 4;
-         *///?}
+        /*net.minecraft.server.permissions.PermissionSet permissionSet = net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS;
+        *///?} else {
+        int permissionSet = 4;
+         //?}
 
         return new CommandSourceStack(
                 source, spawnPos, Vec2.ZERO, level, permissionSet, name, Component.literal(name), server, null

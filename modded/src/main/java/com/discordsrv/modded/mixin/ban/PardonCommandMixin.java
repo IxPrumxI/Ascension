@@ -33,12 +33,12 @@ import java.util.Collection;
 public class PardonCommandMixin {
 
     //? if minecraft: >= 1.21.9 {
-    @Inject(method = "pardonPlayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/UserBanList;remove(Lnet/minecraft/server/players/NameAndId;)Z"))
+    /*@Inject(method = "pardonPlayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/UserBanList;remove(Lnet/minecraft/server/players/NameAndId;)Z"))
     private static void pardon(CommandSourceStack source, Collection<net.minecraft.server.players.NameAndId> targets, CallbackInfoReturnable<Integer> cir, @Local net.minecraft.server.players.NameAndId entry) {
-    //?} else {
-    /*@Inject(method = "pardonPlayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/UserBanList;remove(Ljava/lang/Object;)V"))
+    *///?} else {
+    @Inject(method = "pardonPlayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/UserBanList;remove(Ljava/lang/Object;)V"))
     private static void pardon(CommandSourceStack source, Collection<com.mojang.authlib.GameProfile> targets, CallbackInfoReturnable<Integer> cir, @Local com.mojang.authlib.GameProfile entry) {
-    *///?}
+    //?}
         MixinUtils.withClass("com.discordsrv.modded.module.ban.ModdedBanModule")
                 .withMethod("onPardon", entry)
                 .execute();

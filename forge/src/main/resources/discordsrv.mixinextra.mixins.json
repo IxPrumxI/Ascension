@@ -1,0 +1,5 @@
+{
+  "minVersion": "0.8",
+  "plugin": "com.discordsrv.forge.mixin.MixinExtrasConfigPlugin",
+  "package": "com.discordsrv.forge.mixin"
+}

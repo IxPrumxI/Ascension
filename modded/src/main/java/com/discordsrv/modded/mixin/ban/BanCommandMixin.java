@@ -20,22 +20,22 @@ package com.discordsrv.modded.mixin.ban;
 
 import com.discordsrv.modded.util.MixinUtils;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.server.commands.BanPlayerCommands;
-import org.spongepowered.asm.mixin.Mixin;
+import net.minecraft.commands.CommandSourceStack;import net.minecraft.network.chat.Component;import net.minecraft.server.commands.BanPlayerCommands;
+import org.jspecify.annotations.Nullable;import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;import java.util.Collection;
 
 @Mixin(BanPlayerCommands.class)
 public class BanCommandMixin {
 
     //? if minecraft: >= 1.21.9 {
-    @Inject(method = "banPlayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/UserBanList;add(Lnet/minecraft/server/players/UserBanListEntry;)Z", shift = At.Shift.AFTER))
+    /*@Inject(method = "banPlayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/UserBanList;add(Lnet/minecraft/server/players/UserBanListEntry;)Z", shift = At.Shift.AFTER))
     private static void ban(CallbackInfoReturnable<Integer> cir, @Local net.minecraft.server.players.NameAndId entry) {
-        //?} else {
-    /*@Inject(method = "banPlayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/UserBanList;add(Lnet/minecraft/server/players/StoredUserEntry;)V", shift = At.Shift.AFTER))
-    private static void ban(CallbackInfoReturnable<Integer> cir, @Local com.mojang.authlib.GameProfile entry) {
-    *///?}
+        *///?} else {
+    @Inject(method = "banPlayers", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/players/UserBanList;add(Lnet/minecraft/server/players/StoredUserEntry;)V", shift = At.Shift.AFTER))
+    private static void ban(CommandSourceStack executor, Collection<com.mojang.authlib.GameProfile> profiles, @Nullable Component reason, CallbackInfoReturnable<Integer> cir, @Local(name = "gameprofile") com.mojang.authlib.GameProfile entry) {
+    //?}
         MixinUtils.withClass("com.discordsrv.modded.module.ban.ModdedBanModule")
                 .withMethod("onBan", entry)
                 .execute();

@@ -18,16 +18,16 @@
 
 package com.discordsrv.modded.mixin.component;
 
-import com.discordsrv.unrelocate.com.google.gson.Gson;
+import com.google.gson.Gson;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 // This file is excluded from relocations because it needs to access the original Gson instance used by Minecraft's Component serializer.
-@Mixin(net.minecraft.network.chat.Component.Serializer.class)
+@Mixin(targets = "net.minecraft.network.chat.Component$Serializer")
 public interface ComponentSerializerAccess {
 
-    //? if minecraft: <= 1.20.4 && !forge{
-    @Accessor(value = "GSON") static Gson getGSON() {
+    //? if minecraft: <= 1.20.4 {
+    @Accessor() static Gson getGSON() {
         throw new AssertionError();
     }
     //?}

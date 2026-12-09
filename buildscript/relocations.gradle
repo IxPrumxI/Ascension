@@ -58,10 +58,6 @@
         // Checker Framework
         'org.checkerframework',
 
-        // Gson, Google error prone annotations
-        'com.google.gson',
-        'com.google.errorprone.annotations',
-
         // Commodore
         'me.lucko.commodore'
 ].each {

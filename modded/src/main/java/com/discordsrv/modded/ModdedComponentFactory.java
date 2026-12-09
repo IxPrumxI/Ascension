@@ -21,6 +21,7 @@ package com.discordsrv.modded;
 import com.discordsrv.api.component.MinecraftComponent;
 import com.discordsrv.common.core.component.ComponentFactory;
 import com.discordsrv.common.util.ComponentUtil;
+import com.discordsrv.modded.mixin.component.ComponentSerializerAccess;
 import com.google.common.base.Suppliers;
 import com.discordsrv.unrelocate.com.google.gson.Gson;
 import com.discordsrv.unrelocate.com.google.gson.JsonElement;
@@ -35,19 +36,18 @@ import net.minecraft.core.RegistryAccess;
 import org.jetbrains.annotations.NotNull;
 
 import java.lang.reflect.Method;
-import java.util.function.Supplier;
 
 public class ModdedComponentFactory extends ComponentFactory {
 
     //? if minecraft: > 1.20.4
-    private final Supplier<HolderLookup.Provider> holderProvider;
+    //private final Supplier<HolderLookup.Provider> holderProvider;
     private Method parseMethod;
 
     public ModdedComponentFactory(ModdedDiscordSRV discordSRV) {
         super(discordSRV);
 
         //? if minecraft: > 1.20.4 {
-        this.holderProvider = Suppliers.ofInstance(RegistryAccess.fromRegistryOfRegistries(net.minecraft.core.registries.BuiltInRegistries.REGISTRY));
+        /*this.holderProvider = Suppliers.ofInstance(RegistryAccess.fromRegistryOfRegistries(net.minecraft.core.registries.BuiltInRegistries.REGISTRY));
 
         try {
             // Load the same classes as the Minecraft Server.
@@ -56,7 +56,7 @@ public class ModdedComponentFactory extends ComponentFactory {
         } catch (ClassNotFoundException | NoSuchMethodException e) {
             logger.error("Failed to find JsonParser class or parse method. This will cause issues with component serialization.", e);
         }
-        //?}
+        *///?}
     }
 
 
@@ -94,7 +94,7 @@ public class ModdedComponentFactory extends ComponentFactory {
     }
 
     //? if minecraft: > 1.20.4 {
-    // From the internals of adventure platform modcommon.
+    /*// From the internals of adventure platform modcommon.
     private Component deserialize(final net.minecraft.network.chat.Component input) {
         JsonElement vanillaJson = (JsonElement) net.minecraft.network.chat.ComponentSerialization.CODEC
                 .encodeStart(this.holderProvider.get().createSerializationContext(JsonOps.INSTANCE), input)
@@ -110,17 +110,21 @@ public class ModdedComponentFactory extends ComponentFactory {
                 .getFirst();
     }
 
-    //? } else {
-    /*private Component deserialize(final net.minecraft.network.chat.Component input) {
-        String jsonString = com.discordsrv.modded.mixin.component.ComponentSerializerAccess.getGSON().toJson(input);
+    *///? } else {
+    private Component deserialize(final net.minecraft.network.chat.Component input) {
+        String jsonString = getGSON().toJson(input);
         return GsonComponentSerializer.gson().deserialize(jsonString);
     }
 
     private net.minecraft.network.chat.Component serialize(final Component component) {
         String jsonString = GsonComponentSerializer.gson().serialize(component);
-        return com.discordsrv.modded.mixin.component.ComponentSerializerAccess.getGSON().fromJson(jsonString, net.minecraft.network.chat.Component.class);
+        return getGSON().fromJson(jsonString, net.minecraft.network.chat.Component.class);
     }
-    *///? }
+    //? }
+
+    private com.discordsrv.unrelocate.com.google.gson.Gson getGSON() {
+        return (com.discordsrv.unrelocate.com.google.gson.Gson) (Object) ComponentSerializerAccess.getGSON();
+    }
 
     private JsonElement parseFromString(String jsonString) {
         try {

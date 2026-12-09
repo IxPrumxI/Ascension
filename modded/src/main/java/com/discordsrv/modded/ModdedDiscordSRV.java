@@ -44,7 +44,7 @@ import com.discordsrv.modded.player.ModdedSkinProvider;
 import com.discordsrv.modded.plugin.ModManager;
 import com.discordsrv.modded.requiredlinking.ModdedRequiredLinkingModule;
 import com.mojang.authlib.GameProfile;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -116,7 +116,7 @@ public class ModdedDiscordSRV extends AbstractDiscordSRV<DiscordSRVModdedBootstr
 
         // Fabric Integrations
         //? if fabric
-        registerIntegration("com.discordsrv.fabric.integration.TextPlaceholderIntegration");
+        //registerIntegration("com.discordsrv.fabric.integration.TextPlaceholderIntegration");
     }
 
     @Override
@@ -196,13 +196,13 @@ public class ModdedDiscordSRV extends AbstractDiscordSRV<DiscordSRVModdedBootstr
     }
 
     /**
-     * Adapts to the {@link Identifier} changes introduced in 1.21.
+     * Adapts to the {@link ResourceLocation} changes introduced in 1.21.
      */
-    public static Identifier id(String namespace, String path) {
+    public static ResourceLocation id(String namespace, String path) {
         //? if <1.21 {
-        /*return new Identifier(namespace, path);
-         *///?} else
-        return Identifier.fromNamespaceAndPath(namespace, path);
+        return new ResourceLocation(namespace, path);
+         //?} else
+        //return ResourceLocation.fromNamespaceAndPath(namespace, path);
     }
 
     /**
@@ -210,17 +210,17 @@ public class ModdedDiscordSRV extends AbstractDiscordSRV<DiscordSRVModdedBootstr
      */
     public @NotNull UUID getIdFromGameProfile(GameProfile profile) {
         //? if minecraft: >=1.21.9 {
-        return profile.id();
-        //?} else {
-        /*return profile.getId();
-        *///?}
+        /*return profile.id();
+        *///?} else {
+        return profile.getId();
+        //?}
     }
 
     public @NotNull String getNameFromGameProfile(GameProfile profile) {
         //? if minecraft: >=1.21.9 {
-        return profile.name();
-        //?} else {
-        /*return profile.getName();
-        *///?}
+        /*return profile.name();
+        *///?} else {
+        return profile.getName();
+        //?}
     }
 }

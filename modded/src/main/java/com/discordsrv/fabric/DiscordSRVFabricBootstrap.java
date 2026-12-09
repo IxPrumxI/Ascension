@@ -40,7 +40,7 @@ import java.util.Collections;
 import java.util.Optional;
 
 public class DiscordSRVFabricBootstrap implements DedicatedServerModInitializer, DiscordSRVModdedBootstrap {
-    private final static String DEPENDENCIES_RUNTIME = /*$ dependencies_file*/"dependencies/runtimeDownload-26.2-fabric.txt";
+    private final static String DEPENDENCIES_RUNTIME = /*$ dependencies_file*/"dependencies/runtimeDownload-1.20.1-forge.txt";
 
     private final Logger logger;
 
@@ -118,10 +118,10 @@ public class DiscordSRVFabricBootstrap implements DedicatedServerModInitializer,
     @Override
     public String platformVersion() {
         //? if minecraft: >=1.21.6 {
-        String minecraftVersion = net.minecraft.SharedConstants.getCurrentVersion().name();
-        //?} else {
-        /*String minecraftVersion = net.minecraft.DetectedVersion.BUILT_IN.getName();
-         *///?}
+        /*String minecraftVersion = net.minecraft.SharedConstants.getCurrentVersion().name();
+        *///?} else {
+        String minecraftVersion = net.minecraft.DetectedVersion.BUILT_IN.getName();
+         //?}
 
         String loader_version = FabricLoaderImpl.VERSION;
         Optional<ModContainer> fabricApi = FabricLoader.getInstance().getModContainer("fabric-api");

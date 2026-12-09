@@ -55,18 +55,18 @@ public class ModdedDeathModule extends AbstractModdedModule {
         }
 
         //? if minecraft: >=1.21.9 {
-        ServerLevel level = serverPlayer.level();
-        //?} else if minecraft: >1.19.4 {
-        /*ServerLevel level = (ServerLevel) serverPlayer.level();
-        *///?} else {
+        /*ServerLevel level = serverPlayer.level();
+        *///?} else if minecraft: >1.19.4 {
+        ServerLevel level = (ServerLevel) serverPlayer.level();
+        //?} else {
         /*ServerLevel level = (ServerLevel) serverPlayer.getLevel();
         *///?}
 
         //? if minecraft: >=1.21.11 {
-        boolean showDeathMessages = level.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.SHOW_DEATH_MESSAGES);
-        //?} else {
-        /*boolean showDeathMessages = level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_SHOWDEATHMESSAGES).get();
-        *///?}
+        /*boolean showDeathMessages = level.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.SHOW_DEATH_MESSAGES);
+        *///?} else {
+        boolean showDeathMessages = level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_SHOWDEATHMESSAGES).get();
+        //?}
 
         if (!showDeathMessages) {
             logger().debug("Skipping displaying death message, disabled by gamerule");

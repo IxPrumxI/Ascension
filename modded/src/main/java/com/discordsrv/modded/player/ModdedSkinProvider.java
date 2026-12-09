@@ -40,19 +40,19 @@ public class ModdedSkinProvider extends AbstractModdedModule {
 
         int playerModelParts = ((ServerPlayerEntityAccessor) player.getPlayer()).discordsrv$getPlayerModelParts();
         //? if minecraft: >1.20.2 {
-        //? if minecraft: >=1.21.9 {
-        com.mojang.authlib.minecraft.MinecraftProfileTextures textures = discordSRV.getServer().services().sessionService().getTextures(player.getPlayer().getGameProfile());
-        //?} else {
-        /*com.mojang.authlib.minecraft.MinecraftProfileTextures textures = discordSRV.getServer().getSessionService().getTextures(((ModdedPlayer) player).getPlayer().getGameProfile());
-         *///?}
+        /*//? if minecraft: >=1.21.9 {
+        /^com.mojang.authlib.minecraft.MinecraftProfileTextures textures = discordSRV.getServer().services().sessionService().getTextures(player.getPlayer().getGameProfile());
+        ^///?} else {
+        com.mojang.authlib.minecraft.MinecraftProfileTextures textures = discordSRV.getServer().getSessionService().getTextures(((ModdedPlayer) player).getPlayer().getGameProfile());
+         //?}
         if (!textures.equals(com.mojang.authlib.minecraft.MinecraftProfileTextures.EMPTY) && textures.skin() != null) {
             String model = textures.skin().getMetadata("model");
             if (model == null) model = "classic";
 
             event.update(new SkinInfo(textures.skin().getHash(), model, new SkinInfo.Parts(playerModelParts)));
         }
-        //?} else {
-        /*java.util.Map<com.mojang.authlib.minecraft.MinecraftProfileTexture.Type, com.mojang.authlib.minecraft.MinecraftProfileTexture> texturesMap = discordSRV.getServer().getSessionService().getTextures(((ModdedPlayer) player).getPlayer().getGameProfile(), false);
+        *///?} else {
+        java.util.Map<com.mojang.authlib.minecraft.MinecraftProfileTexture.Type, com.mojang.authlib.minecraft.MinecraftProfileTexture> texturesMap = discordSRV.getServer().getSessionService().getTextures(((ModdedPlayer) player).getPlayer().getGameProfile(), false);
         com.mojang.authlib.minecraft.MinecraftProfileTexture skinTexture = texturesMap.get(com.mojang.authlib.minecraft.MinecraftProfileTexture.Type.SKIN);
         String model;
         if (skinTexture != null) {
@@ -61,7 +61,7 @@ public class ModdedSkinProvider extends AbstractModdedModule {
 
             event.update(new SkinInfo(skinTexture.getHash(), model, new SkinInfo.Parts(playerModelParts)));
         }
-        *///?}
+        //?}
     }
 }
 

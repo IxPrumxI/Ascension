@@ -26,7 +26,7 @@ import com.discordsrv.common.core.debug.file.TextDebugFile;
 import com.discordsrv.common.feature.channel.world.WorldChannel;
 import com.discordsrv.modded.ModdedDiscordSRV;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 
 import java.util.stream.Collectors;
@@ -40,8 +40,8 @@ public class ModdedWorldChannelLookupModule extends AbstractModdedModule {
     @Subscribe(priority = EventPriorities.LATE)
     public void onGameChannelLookup(GameChannelLookupEvent event) {
         for (ResourceKey<Level> levelKey : discordSRV.getServer().levelKeys()) {
-            if (event.getChannelName().equals(levelKey.identifier().getPath())) {
-                event.process(new WorldChannel(discordSRV, levelKey.identifier().getNamespace(), levelKey.identifier().getPath()));
+            if (event.getChannelName().equals(levelKey.location().getPath())) {
+                event.process(new WorldChannel(discordSRV, levelKey.location().getNamespace(), levelKey.location().getPath()));
                 return;
             }
         }
@@ -50,8 +50,8 @@ public class ModdedWorldChannelLookupModule extends AbstractModdedModule {
     @Subscribe
     public void onDebugGenerateDebugInfo(DebugGenerateEvent event) {
         StringBuilder worldList = new StringBuilder();
-        worldList.append(discordSRV.getServer().levelKeys().stream().map(ResourceKey::identifier)
-                .map(Identifier::toString)
+        worldList.append(discordSRV.getServer().levelKeys().stream().map(ResourceKey::location)
+                .map(ResourceLocation::toString)
                 .collect(Collectors.joining("\n")));
         event.addFile("integrated-worlds.txt", new TextDebugFile(worldList));
     }

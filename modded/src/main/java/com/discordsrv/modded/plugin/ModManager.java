@@ -28,9 +28,9 @@ import java.util.stream.Collectors;
 public class ModManager implements PluginManager {
 
     //? if fabric {
-    @Override
-    public boolean isPluginEnabled(String modIdentifier) {
-        return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(modIdentifier.toLowerCase(Locale.ROOT));
+    /*@Override
+    public boolean isPluginEnabled(String modResourceLocation) {
+        return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(modResourceLocation.toLowerCase(Locale.ROOT));
     }
 
     @Override
@@ -49,15 +49,15 @@ public class ModManager implements PluginManager {
                 })
                 .collect(Collectors.toList());
     }
-    //?}
+    *///?}
 
     //? if neoforge {
     /*@Override
-    public boolean isPluginEnabled(String modIdentifier) {
+    public boolean isPluginEnabled(String modResourceLocation) {
         //? if fml: >= 10 {
-        return net.neoforged.fml.loading.FMLLoader.getCurrent().getLoadingModList().getMods().stream().anyMatch(modInfo -> modInfo.getModId().equalsIgnoreCase(modIdentifier));
+        return net.neoforged.fml.loading.FMLLoader.getCurrent().getLoadingModList().getMods().stream().anyMatch(modInfo -> modInfo.getModId().equalsIgnoreCase(modResourceLocation));
         //?} else {
-        /^return net.neoforged.fml.ModList.get().getMods().stream().anyMatch(modInfo -> modInfo.getModId().equalsIgnoreCase(modIdentifier));
+        /^return net.neoforged.fml.ModList.get().getMods().stream().anyMatch(modInfo -> modInfo.getModId().equalsIgnoreCase(modResourceLocation));
         ^///?}
     }
 
@@ -92,9 +92,9 @@ public class ModManager implements PluginManager {
     *///?}
 
     //? if forge {
-    /*@Override
-    public boolean isPluginEnabled(String modIdentifier) {
-        return net.minecraftforge.fml.ModList.get().getMods().stream().anyMatch(modInfo -> modInfo.getModId().equalsIgnoreCase(modIdentifier));
+    @Override
+    public boolean isPluginEnabled(String modResourceLocation) {
+        return net.minecraftforge.fml.ModList.get().getMods().stream().anyMatch(modInfo -> modInfo.getModId().equalsIgnoreCase(modResourceLocation));
     }
 
     @Override
@@ -112,5 +112,5 @@ public class ModManager implements PluginManager {
                 .collect(Collectors.toList());
 
     }
-    *///?}
+    //?}
 }

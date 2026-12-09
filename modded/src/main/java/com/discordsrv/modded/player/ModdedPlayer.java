@@ -67,18 +67,18 @@ public class ModdedPlayer extends ModdedCommandSender implements IPlayer {
     @Override
     public @NotNull String worldName() {
         //? if minecraft: >1.19.4 {
-        return player.level().dimension().identifier().getPath();
+        return player.level().dimension().location().getPath();
         //?} else {
-        /*return player.getLevel().dimension().identifier().getPath();
+        /*return player.getLevel().dimension().location().getPath();
          *///?}
     }
 
     @Override
     public @NotNull String worldNamespace() {
         //? if minecraft: >1.19.4 {
-        return player.level().dimension().identifier().getNamespace();
+        return player.level().dimension().location().getNamespace();
         //?} else {
-        /*return player.getLevel().dimension().identifier().getNamespace();
+        /*return player.getLevel().dimension().location().getNamespace();
          *///?}
     }
 
@@ -133,14 +133,14 @@ public class ModdedPlayer extends ModdedCommandSender implements IPlayer {
     @Override
     public boolean isChatVisible() {
         //? if minecraft: >1.20.1 {
-        net.minecraft.world.entity.player.ChatVisiblity chatVisibility = player.clientInformation().chatVisibility();
+        /*net.minecraft.world.entity.player.ChatVisiblity chatVisibility = player.clientInformation().chatVisibility();
         return chatVisibility != net.minecraft.world.entity.player.ChatVisiblity.SYSTEM
                 && chatVisibility != net.minecraft.world.entity.player.ChatVisiblity.HIDDEN;
-        //?} else {
-        /*net.minecraft.world.entity.player.ChatVisiblity chatVisibility = player.getChatVisibility();
+        *///?} else {
+        net.minecraft.world.entity.player.ChatVisiblity chatVisibility = player.getChatVisibility();
         return chatVisibility != net.minecraft.world.entity.player.ChatVisiblity.SYSTEM
                 && chatVisibility != net.minecraft.world.entity.player.ChatVisiblity.HIDDEN;
-        *///?}
+        //?}
     }
 
     @Override

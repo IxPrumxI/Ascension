@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ServerPlayer.class)
 public class ServerPlayerMixin implements ServerPlayerEntityAccessor {
     //? if minecraft: <1.20.2 {
-    /*@Unique
+    @Unique
     private String discordsrv$locale = "";
 
     @Unique
@@ -55,8 +55,8 @@ public class ServerPlayerMixin implements ServerPlayerEntityAccessor {
         this.discordsrv$playerModelParts = packet.modelCustomisation();
 
     }
-    *///?} else {
-    @Unique
+    //?} else {
+    /*@Unique
     public String discordsrv$getLocale() {
         return ((ServerPlayer) (Object) this).clientInformation().language();
     }
@@ -64,7 +64,7 @@ public class ServerPlayerMixin implements ServerPlayerEntityAccessor {
     @Unique
     public int discordsrv$getPlayerModelParts() {
         return ((ServerPlayer) (Object) this).clientInformation().modelCustomisation();
-    }//?}
+    }*///?}
 
     @WrapOperation(method = "die", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/CombatTracker;recheckStatus()V"))
     public void onDeath(CombatTracker instance, Operation<Void> original) {

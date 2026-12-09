@@ -31,7 +31,7 @@ import com.discordsrv.modded.ModdedDiscordSRV;
 import com.mojang.authlib.GameProfile;
 import eu.pb4.placeholders.api.*;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -41,9 +41,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-public class TextPlaceholderIntegration extends PluginIntegration<ModdedDiscordSRV> implements eu.pb4.placeholders.api.Placeholder.Handler<ServerPlaceholderContext, String> {
+public class TextPlaceholderIntegration extends PluginIntegration<ModdedDiscordSRV> implements PlaceholderHandler {
 
-    private static final Identifier IDENTIFIER = ModdedDiscordSRV.id("discordsrv", "textplaceholder");
+    private static final ResourceLocation IDENTIFIER = ModdedDiscordSRV.id("discordsrv", "textplaceholder");
     private static final String OPTIONAL_PREFIX = "textplaceholder_";
 
     public TextPlaceholderIntegration(ModdedDiscordSRV discordSRV) {
@@ -67,14 +67,14 @@ public class TextPlaceholderIntegration extends PluginIntegration<ModdedDiscordS
     }
 
     //? if minecraft: >=26.1 {
-    private boolean registered = false;
+    /*private boolean registered = false;
     @Override
     public void enable() {
         if (!registered) Placeholders.registerServer(IDENTIFIER, this);
         registered = true;
     }
-    //?} else {
-    /*@Override
+    *///?} else {
+    @Override
     public void enable() {
         Placeholders.register(IDENTIFIER, this);
     }
@@ -83,7 +83,7 @@ public class TextPlaceholderIntegration extends PluginIntegration<ModdedDiscordS
     public void disable() {
         Placeholders.remove(IDENTIFIER);
     }
-    *///?}
+    //?}
 
     @Subscribe
     public void onPlaceholderLookup(PlaceholderLookupEvent event) {
@@ -96,7 +96,7 @@ public class TextPlaceholderIntegration extends PluginIntegration<ModdedDiscordS
         DiscordSRVPlayer srvPlayer = event.getContext(DiscordSRVPlayer.class);
         ServerPlayer player = srvPlayer != null ? discordSRV.getServer().getPlayerList().getPlayer(srvPlayer.uniqueId()) : null;
         if (player != null) {
-            Component parsed = parseTextPlaceholder(placeholder, ServerPlaceholderContext.of(player));
+            Component parsed = parseTextPlaceholder(placeholder, PlaceholderContext.of(player));
             setResult(event, placeholder, parsed.getString());
             return;
         }
@@ -116,7 +116,7 @@ public class TextPlaceholderIntegration extends PluginIntegration<ModdedDiscordS
             return;
         }
 
-        Component parsed = parseTextPlaceholder(placeholder, ServerPlaceholderContext.of(discordSRV.getServer()));
+        Component parsed = parseTextPlaceholder(placeholder, PlaceholderContext.of(discordSRV.getServer()));
         setResult(event, placeholder, parsed.getString());
     }
 
@@ -130,15 +130,15 @@ public class TextPlaceholderIntegration extends PluginIntegration<ModdedDiscordS
     }
 
     @Override
-    public PlaceholderResult onPlaceholderRequest(ServerPlaceholderContext ctx, String argument) {
+    public PlaceholderResult onPlaceholderRequest(PlaceholderContext ctx, @Nullable String argument) {
         //? if minecraft: >=26.1
-        if (isCurrentlyDisabled()) return null;
+        //if (isCurrentlyDisabled()) return null;
 
         List<Object> context;
         if (ctx.hasPlayer()) {
             context = new ArrayList<>(2);
 
-            ServerPlayer player = ctx.serverPlayer();
+            ServerPlayer player = ctx.player();
             assert player != null;
 
             Profile profile = discordSRV.profileManager().getCachedProfile(player.getUUID());
@@ -181,31 +181,31 @@ public class TextPlaceholderIntegration extends PluginIntegration<ModdedDiscordS
         GameProfile gameProfile = null;
 
         //? if minecraft: <=1.20.1 {
-        /*gameProfile = discordSRV.getServer().getSessionService().fillProfileProperties(new GameProfile(uuid, null), true);
-        *///?} else {
-        //? if minecraft: >=1.21.9 {
-        com.mojang.authlib.yggdrasil.ProfileResult profileResult = discordSRV.getServer().services().sessionService().fetchProfile(uuid, true);
+        gameProfile = discordSRV.getServer().getSessionService().fillProfileProperties(new GameProfile(uuid, null), true);
         //?} else {
-        /*com.mojang.authlib.yggdrasil.ProfileResult profileResult = discordSRV.getServer().getSessionService().fetchProfile(uuid, true);
-        *///?}
+        /*//? if minecraft: >=1.21.9 {
+        /^com.mojang.authlib.yggdrasil.ProfileResult profileResult = discordSRV.getServer().services().sessionService().fetchProfile(uuid, true);
+        ^///?} else {
+        com.mojang.authlib.yggdrasil.ProfileResult profileResult = discordSRV.getServer().getSessionService().fetchProfile(uuid, true);
+        //?}
         if (profileResult != null) {
             gameProfile = profileResult.profile();
         }
-        //?}
+        *///?}
 
         if (gameProfile != null) {
-            Component parsed = parseTextPlaceholder(placeholder, ServerPlaceholderContext.of(gameProfile, discordSRV.getServer()));
+            Component parsed = parseTextPlaceholder(placeholder, PlaceholderContext.of(gameProfile, discordSRV.getServer()));
             return parsed;
         }
 
         return null;
     }
 
-    private Component parseTextPlaceholder(String input, ServerPlaceholderContext ctx) {
+    private Component parseTextPlaceholder(String input, PlaceholderContext ctx) {
         //? if minecraft: >=26.1{
-        return eu.pb4.placeholders.api.parsers.TagParser.DEFAULT.parseComponent(input, ctx.asParserContext());
-        //? } else {
-        /*return Placeholders.parseText(Component.nullToEmpty(input), ctx);
-        *///?}
+        /*return eu.pb4.placeholders.api.parsers.TagParser.DEFAULT.parseComponent(input, ctx.asParserContext());
+        *///? } else {
+        return Placeholders.parseText(Component.nullToEmpty(input), ctx);
+        //?}
     }
 }

@@ -37,12 +37,12 @@ public class PlayerAdvancementMixin {
     /*@Inject(method = "award", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerAdvancements;ensureVisibility(Lnet/minecraft/advancements/Advancement;)V"))
     public void onGrant(net.minecraft.advancements.Advancement advancementEntry, String criterionName, CallbackInfoReturnable<Boolean> cir) {
     *///?} else if minecraft: <=1.20.1 {
-    /*@Inject(method = "award", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerAdvancements;markForVisibilityUpdate(Lnet/minecraft/advancements/Advancement;)V"))
+    @Inject(method = "award", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerAdvancements;markForVisibilityUpdate(Lnet/minecraft/advancements/Advancement;)V"))
     public void onGrant(net.minecraft.advancements.Advancement advancementEntry, String criterionName, CallbackInfoReturnable<Boolean> cir) {
-    *///?} else {
-    @Inject(method = "award", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerAdvancements;markForVisibilityUpdate(Lnet/minecraft/advancements/AdvancementHolder;)V"))
+    //?} else {
+    /*@Inject(method = "award", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/PlayerAdvancements;markForVisibilityUpdate(Lnet/minecraft/advancements/AdvancementHolder;)V"))
     public void onGrant(net.minecraft.advancements.AdvancementHolder advancementEntry, String criterionName, CallbackInfoReturnable<Boolean> cir) {
-    //?}
+    *///?}
         MixinUtils.withClass("com.discordsrv.modded.module.chat.ModdedAdvancementModule")
                 .withInstance()
                 .withMethod("onGrant", advancementEntry, player)

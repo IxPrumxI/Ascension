@@ -41,19 +41,19 @@ public class ModdedAdvancementModule extends AbstractModdedModule {
     }
 
     //? if minecraft: <1.20.2 {
-    /*public static void onGrant(Advancement advancement, ServerPlayer owner) {
-    *///?} else {
-    public static void onGrant(net.minecraft.advancements.AdvancementHolder advancementEntry, ServerPlayer owner) {
-    //?}
+    public static void onGrant(Advancement advancement, ServerPlayer owner) {
+    //?} else {
+    /*public static void onGrant(net.minecraft.advancements.AdvancementHolder advancementEntry, ServerPlayer owner) {
+    *///?}
         if (instance == null || !instance.enabled) return;
 
         ModdedDiscordSRV discordSRV = instance.discordSRV;
         //? if minecraft: <1.20.2 {
-        /*DisplayInfo display = advancement.getDisplay();
-         *///?} else {
-        Advancement advancement = advancementEntry.value();
+        DisplayInfo display = advancement.getDisplay();
+         //?} else {
+        /*Advancement advancement = advancementEntry.value();
         DisplayInfo display = advancement.display().orElse(null);
-        //?}
+        *///?}
 
         if (display == null || !display.shouldAnnounceChat()) {
             instance.logger().trace("Skipping advancement display of \"" + (advancement) + "\" for "
@@ -62,16 +62,16 @@ public class ModdedAdvancementModule extends AbstractModdedModule {
         }
 
         //? if minecraft: <=1.20.2 {
-        /*String frameName = display.getFrame().toString();
-        *///?} else {
-        String frameName = display != null ? display.getType().getSerializedName() : "";
-         //?}
+        String frameName = display.getFrame().toString();
+        //?} else {
+        /*String frameName = display != null ? display.getType().getSerializedName() : "";
+         *///?}
 
         //? if minecraft: <1.20.3 {
-        /*Component rawChat = Component.translatable("chat.type.advancement." + frameName.toLowerCase(java.util.Locale.ROOT), owner.getDisplayName(), display.getTitle());
-        *///?} else {
-        Component rawChat = display.getType().createAnnouncement(advancementEntry, owner);
-        //?}
+        Component rawChat = Component.translatable("chat.type.advancement." + frameName.toLowerCase(java.util.Locale.ROOT), owner.getDisplayName(), display.getTitle());
+        //?} else {
+        /*Component rawChat = display.getType().createAnnouncement(advancementEntry, owner);
+        *///?}
 
         MinecraftComponent message = discordSRV.componentFactory().toAPI(rawChat);
         MinecraftComponent title = discordSRV.componentFactory().toAPI(display.getTitle());

@@ -29,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 public class CommandExecuteMixin {
 
     //? if minecraft: <1.20.3 && >=1.19.1 {
-    /*@Inject(method = "performCommand", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "performCommand", at = @At("HEAD"), cancellable = true)
     private void execute(com.mojang.brigadier.ParseResults<CommandSourceStack> parseResults, String command, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> cir) {
         MixinUtils.withClass("com.discordsrv.modded.requiredlinking.ModdedRequiredLinkingModule")
                 .withInstance()
@@ -37,13 +37,13 @@ public class CommandExecuteMixin {
                 .execute();
         if(cir.isCancelled()) cir.setReturnValue(0);
     }
-    *///?} else {
-    @Inject(method = "performCommand", at = @At("HEAD"), cancellable = true)
+    //?} else {
+    /*@Inject(method = "performCommand", at = @At("HEAD"), cancellable = true)
     private void execute(com.mojang.brigadier.ParseResults<CommandSourceStack> parseResults, String command, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
         MixinUtils.withClass("com.discordsrv.modded.requiredlinking.ModdedRequiredLinkingModule")
                 .withInstance()
                 .withMethod("onCommandExecute", parseResults, command, ci)
                 .execute();
     }
-    //?}
+    *///?}
 }

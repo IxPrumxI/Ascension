@@ -1,8 +1,12 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
 plugins {
     id("dev.kikugie.stonecutter") version "0.9"
     alias(libs.plugins.forge.moddev)
 }
-apply from: rootProject.file('buildscript/loader.gradle')
+apply from: rootProject.file('buildscript/relocations.gradle')
+apply from: rootProject.file('buildscript/final.gradle')
 
 var minecraftVersion = sc.current.version.toString().split("-")[0]
 var stonecutterNode = rootProject.findProject("modded").subprojects.find { it.name == project.name }
@@ -88,9 +92,8 @@ shadowJar {
     configurations = [project.configurations.shadow, project.configurations.jarJar]
     mergeServiceFiles()
 
-    relocate('com.discordsrv.unrelocate.', '')
-
     from stonecutterNode.tasks.reobfShadowJar.archiveFile
+    from(stonecutterNode.getLayout().getBuildDirectory().dir("mixin"))
     from(rootProject.project("common").sourceSets.main.output) {
         include "com/discordsrv/common/permission/game/**"
     }
@@ -99,6 +102,16 @@ shadowJar {
         include "com/discordsrv/modded/mixin/**"
         include "com/discordsrv/modded/accessor/**"
         include "discordsrv.mixins.json"
+    }
+
+    // We need to modify discordsrv.mixins.json and have it point towards the generated refmap.
+    def configFile = stonecutterNode.sourceSets.main.resources.srcDirs.collect { new File(it, "discordsrv.mixins.json") }.find { it.exists() }
+    def config = new JsonSlurper().parseText(configFile.text)
+    config.refmap = "discordsrv.refmap.json"
+    configFile.text = JsonOutput.prettyPrint(JsonOutput.toJson(config))
+
+    from(resources.text.fromString(configFile.text)) {
+        rename { "discordsrv.mixins.json" }
     }
 }
 
@@ -123,6 +136,7 @@ dependencies {
     // Mixin
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.4"))
+    implementation(jarJar("io.github.llamalad7:mixinextras-common:0.5.4"))
 
     // Adventure
     runtimeDownload(libs.adventure.api)

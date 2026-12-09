@@ -38,20 +38,20 @@ public class ModdedQuitModule extends AbstractModdedModule {
 
     public void register() {
         //? if fabric
-        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register(this::onDisconnect);
+        //net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register(this::onDisconnect);
 
         //? if neoforge
         //net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(this::onDisconnect);
 
         //? if forge
-        //net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::onDisconnect);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::onDisconnect);
     }
 
     //? if fabric {
-    private void onDisconnect(net.minecraft.server.network.ServerGamePacketListenerImpl trigger, MinecraftServer minecraftServer) {
+    /*private void onDisconnect(net.minecraft.server.network.ServerGamePacketListenerImpl trigger, MinecraftServer minecraftServer) {
         if (!enabled) return;
         ServerPlayer player = trigger.player;
-    //? }
+    *///? }
     //? if neoforge {
     /*private void onDisconnect(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent trigger) {
         if (!enabled) return;
@@ -59,11 +59,11 @@ public class ModdedQuitModule extends AbstractModdedModule {
         ServerPlayer player = (ServerPlayer) trigger.getEntity();
     *///? }
     //? if forge {
-    /*private void onDisconnect(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent trigger) {
+    private void onDisconnect(net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent trigger) {
         if (!enabled) return;
 
         ServerPlayer player = (ServerPlayer) trigger.getEntity();
-    *///?}
+    //?}
 
         MinecraftComponent component = discordSRV.componentFactory().toAPI(net.minecraft.network.chat.Component.translatable("multiplayer.player.left", player.getDisplayName()).withStyle(ChatFormatting.YELLOW));
         discordSRV.eventBus().publish(
